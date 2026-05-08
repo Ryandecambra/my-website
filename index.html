@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aetheris — An original fantasy homebrew TTRPG system. Awaken your Core, choose your path, and shape reality through the Living One's power." />
+  <title>Aetheris — Home</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <style>
+    /* ── Book image behind hero title ── */
+    .hero-book-wrap {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -58%);
+      width: min(600px, 90vw);
+      z-index: 0;
+      pointer-events: none;
+      filter: drop-shadow(0 0 60px rgba(138,180,248,0.12));
+    }
+
+    .hero-book-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      /* Remove the white background from the image */
+      mix-blend-mode: luminosity;
+      opacity: 0.22;
+      animation: bookGlow 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes bookGlow {
+      from { opacity: 0.18; filter: brightness(0.9); }
+      to   { opacity: 0.28; filter: brightness(1.1); }
+    }
+
+    /* Radial fade so book blends into the void at the edges */
+    .hero-book-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse 70% 60% at 50% 50%,
+        transparent 30%,
+        var(--void) 80%
+      );
+    }
+
+    /* Make sure all hero text sits above the book */
+    .hero-emblem,
+    .hero-title,
+    .hero-subtitle,
+    .hero-divider,
+    .hero-intro,
+    .btn-primary {
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 768px) {
+      .hero-book-wrap {
+        width: min(420px, 95vw);
+        transform: translate(-50%, -55%);
+      }
+    }
+    /* ── Path strip on home page ── */
+    .path-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.75rem;
+      margin: 2.5rem 0;
+    }
+    .path-strip-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 1.2rem 0.5rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      text-decoration: none;
+      transition: all 0.3s;
+      background: rgba(10,14,26,0.6);
+    }
+    .path-strip-item:hover { transform: translateY(-3px); }
+    .path-strip-icon { font-size: 1.6rem; }
+    .path-strip-name {
+      font-family: var(--font-heading);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-align: center;
+      color: var(--parchment);
+    }
+    .path-strip-tag {
+      font-family: var(--font-heading);
+      font-size: 0.58rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--silver-dim);
+    }
+    .path-obsidian { border-color: rgba(255,107,53,0.25); }
+    .path-obsidian:hover { border-color: rgba(255,107,53,0.6); box-shadow: 0 4px 20px rgba(255,107,53,0.15); }
+    .path-obsidian .path-strip-name { color: #ff8c5a; }
+
+    .path-cryo { border-color: rgba(126,232,250,0.2); }
+    .path-cryo:hover { border-color: rgba(126,232,250,0.55); box-shadow: 0 4px 20px rgba(126,232,250,0.12); }
+    .path-cryo .path-strip-name { color: #7ee8fa; }
+
+    .path-iron { border-color: rgba(160,190,220,0.2); }
+    .path-iron:hover { border-color: rgba(160,190,220,0.55); box-shadow: 0 4px 20px rgba(160,190,220,0.12); }
+    .path-iron .path-strip-name { color: #c0d4e8; }
+
+    .path-solar { border-color: rgba(255,200,80,0.2); }
+    .path-solar:hover { border-color: rgba(255,200,80,0.55); box-shadow: 0 4px 20px rgba(255,200,80,0.12); }
+    .path-solar .path-strip-name { color: #ffd166; }
+
+    .path-zero { border-color: rgba(150,120,200,0.2); }
+    .path-zero:hover { border-color: rgba(150,120,200,0.55); box-shadow: 0 4px 20px rgba(150,120,200,0.12); }
+    .path-zero .path-strip-name { color: #b39ddb; }
+
+    @media (max-width: 640px) {
+      .path-strip { grid-template-columns: repeat(3, 1fr); }
+      .path-strip-item:last-child { grid-column: span 3; max-width: 200px; margin: 0 auto; width: 100%; }
+    }
+    @media (max-width: 400px) {
+      .path-strip { grid-template-columns: 1fr 1fr; }
+      .path-strip-item:last-child { grid-column: span 2; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-brand" aria-label="Aetheris Home">✦ Aetheris ✦</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks" role="list">
+      <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="homebrew.html">Codex</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="page-content">
+
+    <!-- ── HERO ── -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <!-- Book image sits behind the title block -->
+        <div class="hero-book-wrap" aria-hidden="true">
+          <img src="book.jpg" alt="" class="hero-book-img" />
+          <div class="hero-book-overlay"></div>
+        </div>
+
+        <div class="hero-emblem" aria-hidden="true">⟨ ✦ ⟩</div>
+        <h1 class="hero-title" id="hero-title">Aetheris</h1>
+        <p class="hero-subtitle">Awaken the Core. Shape Reality.</p>
+        <div class="hero-divider" aria-hidden="true">
+          <span class="hero-divider-rune">✦</span>
+        </div>
+        <p class="hero-intro">
+          Aetheris is not learned — it is <em>awakened</em>. A mystic force born from the Living One,
+          it lives dormant in every soul, waiting for the moment a person's will, trauma, or desire
+          burns bright enough to ignite it. This is a complete original homebrew TTRPG system built
+          around that moment of awakening — and everything that comes after.
+        </p>
+        <a href="homebrew.html" class="btn-primary">Open the Codex</a>
+      </div>
+      <div class="scroll-hint" aria-hidden="true">
+        <span>Scroll</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </section>
+
+
+    <!-- ── WHAT IS AETHERIS ── -->
+    <section class="features-section" aria-labelledby="features-title">
+      <div class="container">
+
+        <h2 class="section-title" id="features-title">What is Aetheris?</h2>
+        <p class="section-subtitle">A living force. A personal power. An identity given form.</p>
+
+        <div class="rune-divider" aria-hidden="true">
+          <span class="rune-divider-symbol">᛭ ᚨᛖᚦᛖᚱᛁᛋ ᛭</span>
+        </div>
+
+        <div class="features-grid">
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">✦</span>
+            <h3 class="feature-title">The Aetheris Core</h3>
+            <p class="feature-text">
+              When Aetheris awakens in a person, a mark appears on their body — a radiant golden orb
+              within a black cage. No two Cores are identical. It is the soul made visible, and the
+              vessel's limits made manifest.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">🔥</span>
+            <h3 class="feature-title">Five Core Paths</h3>
+            <p class="feature-text">
+              Obsidian Flame. Cryo Bloom. Iron Pulse. Solar Fracture. Zero Zone. Each is a complete
+              20-level power system tied to identity and will — not a class you pick, but a truth
+              you discover about yourself.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">🌿</span>
+            <h3 class="feature-title">Five Ancestries</h3>
+            <p class="feature-text">
+              Solaryn, Umbrakith, Cindervolt Kin, Frostbloom Avari, Nullborn Constructs — five peoples
+              shaped by generations of Aetheris exposure, each with passive traits and a signature
+              ability that reflects their heritage.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">⬡</span>
+            <h3 class="feature-title">Three Pillars</h3>
+            <p class="feature-text">
+              Manifestation shapes raw force into form. Resonance deepens the bond between wielder
+              and Core. Ascension transcends the mortal vessel entirely. Every Core user walks all
+              three paths — in their own order, at their own cost.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">💎</span>
+            <h3 class="feature-title">Aetheris Items</h3>
+            <p class="feature-text">
+              Ten unique items from Common to Legendary — each one designed to interact directly
+              with Core mechanics. From stabilizing bands to shattered relics containing a breath
+              of the Living One itself.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">🎲</span>
+            <h3 class="feature-title">5e Compatible</h3>
+            <p class="feature-text">
+              Built to slot into any 5th-edition campaign without modification. Use one path, one
+              ancestry, or the full system — Aetheris scales to your table and your story.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ── LIVING ONE QUOTE + PATH STRIP ── -->
+    <section class="bg-section-alt" aria-labelledby="living-one-title">
+      <div class="container">
+
+        <div class="rune-divider" aria-hidden="true">
+          <span class="rune-divider-symbol">᛭ ᚦᛖ ᛚᛁᚹᛁᚾᚷ ᛟᚾᛖ ᛭</span>
+        </div>
+
+        <div class="world-banner">
+          <h3 id="living-one-title">Born from the Living One</h3>
+          <p>
+            The Living One is the origin of all Aetheris — called the First Flame, the Origin Heart,
+            the Infinite Witness, the Breathing Cosmos. Scholars debate whether it is a conscious god,
+            the universe itself, or something beyond comprehension entirely. No one agrees on what it is.
+            All agree on one truth: Aetheris is a fragment of its divine will, and those who awaken
+            it carry a piece of something older than the world.
+          </p>
+          <p style="margin-bottom:0; font-style:italic; opacity:0.7;">
+            "Aetheris is not granted. It awakens."
+          </p>
+        </div>
+
+        <!-- Five Paths preview strip -->
+        <div class="path-strip" role="list" aria-label="The Five Aetheris Core Paths">
+
+          <a href="homebrew.html#aetheris" class="path-strip-item path-obsidian" role="listitem">
+            <span class="path-strip-icon" aria-hidden="true">🔥</span>
+            <span class="path-strip-name">Obsidian Flame</span>
+            <span class="path-strip-tag">Destruction</span>
+          </a>
+
+          <a href="homebrew.html#aetheris" class="path-strip-item path-cryo" role="listitem">
+            <span class="path-strip-icon" aria-hidden="true">❄</span>
+            <span class="path-strip-name">Cryo Bloom</span>
+            <span class="path-strip-tag">Control</span>
+          </a>
+
+          <a href="homebrew.html#aetheris" class="path-strip-item path-iron" role="listitem">
+            <span class="path-strip-icon" aria-hidden="true">⚙</span>
+            <span class="path-strip-name">Iron Pulse</span>
+            <span class="path-strip-tag">Kinetic</span>
+          </a>
+
+          <a href="homebrew.html#aetheris" class="path-strip-item path-solar" role="listitem">
+            <span class="path-strip-icon" aria-hidden="true">☀</span>
+            <span class="path-strip-name">Solar Fracture</span>
+            <span class="path-strip-tag">Radiant</span>
+          </a>
+
+          <a href="homebrew.html#aetheris" class="path-strip-item path-zero" role="listitem">
+            <span class="path-strip-icon" aria-hidden="true">◎</span>
+            <span class="path-strip-name">Zero Zone</span>
+            <span class="path-strip-tag">Nullification</span>
+          </a>
+
+        </div>
+
+        <!-- Nav cards -->
+        <div class="features-grid mt-2">
+          <a href="about.html" class="feature-card" style="text-decoration:none;">
+            <span class="feature-icon" aria-hidden="true">📖</span>
+            <h3 class="feature-title">About Aetheris</h3>
+            <p class="feature-text">The world, the power system, the philosophy — and why Aetheris was made.</p>
+          </a>
+          <a href="gallery.html" class="feature-card" style="text-decoration:none;">
+            <span class="feature-icon" aria-hidden="true">🖼</span>
+            <h3 class="feature-title">Vision Archive</h3>
+            <p class="feature-text">Visual interpretations of the Aetheris world — ancestries, Core paths, and places.</p>
+          </a>
+          <a href="contact.html" class="feature-card" style="text-decoration:none;">
+            <span class="feature-icon" aria-hidden="true">✉</span>
+            <h3 class="feature-title">Send a Missive</h3>
+            <p class="feature-text">Share your sessions, questions, and contributions with the creators.</p>
+          </a>
+        </div>
+
+        <div class="rune-divider mt-3 mb-2" aria-hidden="true">
+          <span class="rune-divider-symbol">᛭ ᛖᚾᛞ ᛭</span>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer-logo" aria-label="Aetheris">✦ Aetheris ✦</div>
+    <div class="footer-rune" aria-hidden="true">ᚨ ᛖ ᚦ ᛖ ᚱ ᛁ ᛋ</div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="homebrew.html">Codex</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <p class="footer-copy">
+      © Aetheris — Original Fan Homebrew. All world names, ancestries, power systems, and lore are original creative works. Game mechanics are inspired by open tabletop traditions and not reproductions of any proprietary ruleset. Not affiliated with any commercial TTRPG publisher. Fonts via Google Fonts (SIL OFL).
+    </p>
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('mobile-open');
+      toggle.setAttribute('aria-expanded', isOpen);
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('mobile-open');
+        toggle.setAttribute('aria-expanded', false);
+      });
+    });
+  </script>
+
+  <!-- ============================================================
+       CELESTIAL AUDIO PLAYER
+  ============================================================ -->
+  <div class="audio-player" id="audioPlayer" aria-label="Background music player">
+    <button class="audio-btn" id="audioBtn" aria-label="Toggle background music" title="Toggle music">
+      <span class="audio-icon" id="audioIcon">♪</span>
+    </button>
+    <div class="audio-label">Aetheris OST</div>
+    <div class="audio-bars" id="audioBars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    (function() {
+      const music  = document.getElementById("bgMusic");
+      const btn    = document.getElementById("audioBtn");
+      const icon   = document.getElementById("audioIcon");
+      const bars   = document.getElementById("audioBars");
+      const player = document.getElementById("audioPlayer");
+
+      music.volume = 0.35;
+      let playing = false;
+
+      function startPlay() {
+        music.play().then(function() {
+          playing = true;
+          bars.classList.add("active");
+          player.classList.add("playing");
+        }).catch(function() {});
+      }
+
+      function toggleMusic() {
+        if (playing) {
+          music.pause();
+          playing = false;
+          bars.classList.remove("active");
+          player.classList.remove("playing");
+        } else {
+          startPlay();
+        }
+      }
+
+      btn.addEventListener("click", function(e) {
+        e.stopPropagation();
+        toggleMusic();
+      });
+
+      function handleFirstInteraction() {
+        if (!playing) startPlay();
+        document.removeEventListener("click", handleFirstInteraction);
+        document.removeEventListener("keydown", handleFirstInteraction);
+        document.removeEventListener("touchstart", handleFirstInteraction);
+      }
+
+      document.addEventListener("click", handleFirstInteraction);
+      document.addEventListener("keydown", handleFirstInteraction);
+      document.addEventListener("touchstart", handleFirstInteraction);
+
+      startPlay();
+    })();
+  </script>
+
+</body>
+</html>

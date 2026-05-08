@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Contact the Aetheris creators — share your sessions, feedback, and contributions." />
+  <title>Aetheris — Contact</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <style>
+    /* Form success state */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .form-success.visible {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-success-icon {
+      font-size: 3rem;
+      color: var(--cyan-glow);
+      text-shadow: var(--glow-md);
+      margin-bottom: 1.5rem;
+      display: block;
+    }
+
+    .form-success h3 {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--parchment);
+      margin-bottom: 1rem;
+    }
+
+    .form-success p {
+      font-style: italic;
+      color: var(--parchment-dark);
+    }
+
+    /* Character counter */
+    .char-counter {
+      font-family: var(--font-heading);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--silver-dim);
+      text-align: right;
+      margin-top: 0.25rem;
+    }
+
+    .char-counter.near-limit { color: var(--gold); }
+
+    /* Animated rune border on focus */
+    .form-input:focus,
+    .form-textarea:focus {
+      animation: borderGlow 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes borderGlow {
+      from { box-shadow: 0 0 6px rgba(77,217,245,0.3), inset 0 0 10px rgba(77,217,245,0.03); }
+      to   { box-shadow: 0 0 14px rgba(77,217,245,0.5), inset 0 0 20px rgba(77,217,245,0.07); }
+    }
+
+    /* Decorative scroll pattern for contact info panel */
+    .contact-info-panel {
+      background: linear-gradient(160deg, rgba(26,37,64,0.7) 0%, rgba(10,14,26,0.9) 100%);
+      border: 1px solid rgba(77,217,245,0.2);
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-info-panel::after {
+      content: 'ᚨᚱᚲ\ᚾᛖ';
+      position: absolute;
+      bottom: -20px;
+      right: -10px;
+      font-size: 6rem;
+      color: rgba(77,217,245,0.04);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    /* Social / community links */
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .social-link {
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--silver);
+      padding: 0.5rem 1rem;
+      border: 1px solid rgba(77,217,245,0.2);
+      transition: all 0.3s;
+      text-decoration: none;
+    }
+
+    .social-link:hover {
+      color: var(--cyan-glow);
+      border-color: var(--cyan-glow);
+      box-shadow: var(--glow-sm);
+      text-shadow: var(--glow-sm);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-brand">✦ Aetheris ✦</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="homebrew.html">Codex</a></li>
+      <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ============================================================
+       MAIN CONTENT
+  ============================================================ -->
+  <main class="page-content">
+
+    <!-- ── CONTACT HERO ── -->
+    <header class="contact-hero">
+      <div class="hero-emblem" aria-hidden="true">⟨ ✉ ⟩</div>
+      <h1 class="section-title" style="font-size:clamp(1.8rem,5vw,3.2rem); margin-bottom:0.5rem;">
+        Send a Missive
+      </h1>
+      <p class="section-subtitle">
+        The Scribes receive all correspondence. Whether praise, question, or homebrew offering — 
+        your words are welcome in the Archive.
+      </p>
+
+      <div class="rune-divider" style="max-width:500px; margin:2rem auto;" aria-hidden="true">
+        <span class="rune-divider-symbol">᛭ ᛗᛁᛋᛋᛁᚹᛖ ᛭</span>
+      </div>
+    </header>
+
+
+    <!-- ── CONTACT LAYOUT ── -->
+    <section class="contact-section" aria-labelledby="contact-form-title">
+      <div class="container">
+
+        <div class="contact-layout">
+
+          <!-- ── Contact Info Panel ── -->
+          <aside class="contact-info" aria-label="Contact information">
+
+            <div class="contact-info-panel">
+              <h2 class="contact-info-title" id="contact-info-heading">The Scribe's Notice Board</h2>
+
+              <div class="contact-info-item">
+                <span class="contact-info-icon" aria-hidden="true">📍</span>
+                <div class="contact-info-text">
+                  <strong>Location</strong>
+                  <span>Somewhere between the Shards — digitally, in the mortal world.</span>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <span class="contact-info-icon" aria-hidden="true">⏳</span>
+                <div class="contact-info-text">
+                  <strong>Response Time</strong>
+                  <span>Two to five sun-cycles (business days). Faster in peaceful times.</span>
+                </div>
+              </div>
+
+              <div class="contact-info-item">
+                <span class="contact-info-icon" aria-hidden="true">📜</span>
+                <div class="contact-info-text">
+                  <strong>Submissions</strong>
+                  <span>Homebrew additions, corrections, and play reports are welcomed eagerly.</span>
+                </div>
+              </div>
+
+              <div class="contact-info-item" style="border-bottom:none;">
+                <span class="contact-info-icon" aria-hidden="true">🤝</span>
+                <div class="contact-info-text">
+                  <strong>Collaboration</strong>
+                  <span>The Codex grows stronger with each new voice. All skill levels welcome.</span>
+                </div>
+              </div>
+
+              <!-- Community links -->
+
+
+            </div><!-- /.contact-info-panel -->
+
+            <!-- Decorative lore quote -->
+            <blockquote class="lore-quote" style="margin-top:2rem; padding:1.5rem 2rem;">
+              "A scribe who receives no letters writes no better tales."
+              <cite>— Old Conclave Proverb</cite>
+            </blockquote>
+
+          </aside>
+
+
+          <!-- ── Contact Form ── -->
+          <div>
+            <div class="contact-form-wrapper" role="region" aria-labelledby="contact-form-title">
+              <h2 id="contact-form-title" class="about-card-title" style="margin-bottom:2rem; font-size:1.1rem;">
+                ✦ Inscribe Your Message ✦
+              </h2>
+
+              <!-- Form (demonstration — no server-side handling) -->
+              <form id="contactForm" novalidate aria-describedby="form-note">
+
+                <!-- Name Field -->
+                <div class="form-group">
+                  <label class="form-label" for="name">
+                    Your Name <span style="color:var(--crimson);" aria-label="required">*</span>
+                  </label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Adventurer, Archivist, or Anonymous..."
+                    required
+                    autocomplete="name"
+                    maxlength="80"
+                  />
+                </div>
+
+                <!-- Email Field -->
+                <div class="form-group">
+                  <label class="form-label" for="email">
+                    Ether Address (Email) <span style="color:var(--crimson);" aria-label="required">*</span>
+                  </label>
+                  <input
+                    class="form-input"
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="your@address.realm"
+                    required
+                    autocomplete="email"
+                    maxlength="120"
+                  />
+                </div>
+
+                <!-- Subject Field -->
+                <div class="form-group">
+                  <label class="form-label" for="subject">Subject of Correspondence</label>
+                  <input
+                    class="form-input"
+                    type="text"
+                    id="subject"
+                    name="subject"
+                    placeholder="Homebrew submission, feedback, lore question..."
+                    maxlength="120"
+                  />
+                </div>
+
+                <!-- Message Field -->
+                <div class="form-group">
+                  <label class="form-label" for="message">
+                    Your Message <span style="color:var(--crimson);" aria-label="required">*</span>
+                  </label>
+                  <textarea
+                    class="form-textarea"
+                    id="message"
+                    name="message"
+                    placeholder="Speak your piece, adventurer. The Scribes listen carefully..."
+                    required
+                    maxlength="2000"
+                    rows="6"
+                    aria-describedby="char-count"
+                  ></textarea>
+                  <p class="char-counter" id="char-count" aria-live="polite">0 / 2000</p>
+                </div>
+
+                <!-- Inquiry type (radio group for flair) -->
+                <div class="form-group">
+                  <fieldset style="border:none; padding:0;">
+                    <legend class="form-label" style="display:block; margin-bottom:0.75rem;">Nature of Inquiry</legend>
+                    <div style="display:flex; flex-wrap:wrap; gap:0.75rem;">
+                      <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; font-style:italic; color:var(--parchment-dark); font-size:0.9rem;">
+                        <input type="radio" name="inquiry" value="general" checked style="accent-color:var(--cyan-glow);"> General
+                      </label>
+                      <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; font-style:italic; color:var(--parchment-dark); font-size:0.9rem;">
+                        <input type="radio" name="inquiry" value="homebrew" style="accent-color:var(--cyan-glow);"> Homebrew Submission
+                      </label>
+                      <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; font-style:italic; color:var(--parchment-dark); font-size:0.9rem;">
+                        <input type="radio" name="inquiry" value="feedback" style="accent-color:var(--cyan-glow);"> Feedback
+                      </label>
+                      <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; font-style:italic; color:var(--parchment-dark); font-size:0.9rem;">
+                        <input type="radio" name="inquiry" value="collab" style="accent-color:var(--cyan-glow);"> Collaboration
+                      </label>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <p id="form-note" style="font-size:0.78rem; font-style:italic; color:var(--silver-dim); margin-bottom:1.5rem;">
+                  * Required fields. This is a demonstration form — in a live deployment, it would connect to a message handler.
+                </p>
+
+                <button type="submit" class="form-submit">
+                  ✦ Dispatch the Missive ✦
+                </button>
+
+              </form><!-- /#contactForm -->
+
+              <!-- Success Message (hidden until form submit) -->
+              <div class="form-success" id="formSuccess" role="alert" aria-live="polite">
+                <span class="form-success-icon" aria-hidden="true">✦</span>
+                <h3>Missive Received</h3>
+                <p>
+                  Your words have been inscribed in the Conclave's ledger. 
+                  A Scribe will respond within two to five sun-cycles.
+                </p>
+                <a href="index.html" class="btn-secondary" style="display:inline-block; margin-top:1.5rem;">
+                  Return to the Archive
+                </a>
+              </div>
+
+            </div><!-- /.contact-form-wrapper -->
+          </div>
+
+        </div><!-- /.contact-layout -->
+
+      </div><!-- /.container -->
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-logo">✦ Aetheris ✦</div>
+    <div class="footer-rune" aria-hidden="true">ᚨ ᛖ ᚦ ᛖ ᚱ ᛁ ᛋ</div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="homebrew.html">Codex</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <p class="footer-copy">
+      © Aetheris — Original Fan Homebrew. All content is original creative work. Not affiliated with any commercial TTRPG publisher. Fonts via Google Fonts (SIL OFL).
+    </p>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT — Nav toggle + form UX
+  ============================================================ -->
+  <script>
+    // ── Navigation toggle ──
+    const toggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('mobile-open');
+      toggle.setAttribute('aria-expanded', isOpen);
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('mobile-open');
+        toggle.setAttribute('aria-expanded', false);
+      });
+    });
+
+    // ── Character counter ──
+    const messageField = document.getElementById('message');
+    const charCount    = document.getElementById('char-count');
+
+    messageField.addEventListener('input', () => {
+      const count = messageField.value.length;
+      const max   = parseInt(messageField.getAttribute('maxlength'), 10);
+      charCount.textContent = `${count} / ${max}`;
+      charCount.className = 'char-counter' + (count > max * 0.9 ? ' near-limit' : '');
+    });
+
+    // ── Form submission (demo — shows success state) ──
+    const form = document.getElementById('contactForm');
+    const formSuccess = document.getElementById('formSuccess');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Basic validation
+      const name    = document.getElementById('name').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        // Highlight empty required fields
+        [['name', name], ['email', email], ['message', message]].forEach(([id, val]) => {
+          const el = document.getElementById(id);
+          if (!val) {
+            el.style.borderColor = 'var(--crimson)';
+            el.addEventListener('input', () => { el.style.borderColor = ''; }, { once: true });
+          }
+        });
+        return;
+      }
+
+      // Show success state
+      form.style.display = 'none';
+      formSuccess.classList.add('visible');
+
+      // Scroll success into view
+      formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+
+
+  <!-- ============================================================
+       CELESTIAL AUDIO PLAYER
+  ============================================================ -->
+  <div class="audio-player" id="audioPlayer" aria-label="Background music player">
+    <button class="audio-btn" id="audioBtn" aria-label="Toggle background music" title="Toggle music">
+      <span class="audio-icon" id="audioIcon">♪</span>
+    </button>
+    <div class="audio-label">Aetheris OST</div>
+    <div class="audio-bars" id="audioBars" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <script>
+    (function() {
+      const music  = document.getElementById("bgMusic");
+      const btn    = document.getElementById("audioBtn");
+      const icon   = document.getElementById("audioIcon");
+      const bars   = document.getElementById("audioBars");
+      const player = document.getElementById("audioPlayer");
+
+      music.volume = 0.35;
+      let playing = false;
+
+      function startPlay() {
+        music.play().then(function() {
+          playing = true;
+          bars.classList.add("active");
+          player.classList.add("playing");
+        }).catch(function() {});
+      }
+
+      function toggleMusic() {
+        if (playing) {
+          music.pause();
+          playing = false;
+          bars.classList.remove("active");
+          player.classList.remove("playing");
+        } else {
+          startPlay();
+        }
+      }
+
+      btn.addEventListener("click", function(e) {
+        e.stopPropagation();
+        toggleMusic();
+      });
+
+      function handleFirstInteraction() {
+        if (!playing) startPlay();
+        document.removeEventListener("click", handleFirstInteraction);
+        document.removeEventListener("keydown", handleFirstInteraction);
+        document.removeEventListener("touchstart", handleFirstInteraction);
+      }
+
+      document.addEventListener("click", handleFirstInteraction);
+      document.addEventListener("keydown", handleFirstInteraction);
+      document.addEventListener("touchstart", handleFirstInteraction);
+
+      startPlay();
+    })();
+  </script>
+
+</body>
+</html>
